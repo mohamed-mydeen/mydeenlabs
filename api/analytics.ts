@@ -108,10 +108,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ? `timestamp >= toStartOfDay(now())`
       : `timestamp >= now() - INTERVAL ${days} DAY`;
 
-  const rawSite = String(req.query.site || 'mydeen.vercel.app').trim();
-  const ALLOWED_SITES = new Set(['mydeen.vercel.app', 'mydeenblog.vercel.app']);
+  const rawSite = String(req.query.site || 'mohamedmydeen.dev').trim();
+  const ALLOWED_SITES = new Set([
+    'mohamedmydeen.dev',
+    'blog.mohamedmydeen.dev',
+    'mydeen.vercel.app',
+    'mydeenblog.vercel.app',
+  ]);
   const siteFilter = ALLOWED_SITES.has(rawSite)
-    ? `AND properties.$host = '${rawSite}'`
+    ? rawSite === 'mydeen.vercel.app' || rawSite === 'mohamedmydeen.dev'
+      ? `AND properties.$host IN ('mohamedmydeen.dev', 'www.mohamedmydeen.dev', 'mydeen.vercel.app')`
+      : `AND properties.$host IN ('blog.mohamedmydeen.dev', 'mydeenblog.vercel.app')`
     : '';
   const whereClause = `${intervalFilter} ${siteFilter}`.trim();
 

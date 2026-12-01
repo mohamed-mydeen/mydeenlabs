@@ -15,16 +15,26 @@ function isRateLimited(ip: string): boolean {
   return entry.count > 15;
 }
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://mohamedmydeen.dev',
+  'https://www.mohamedmydeen.dev',
+  'https://blog.mohamedmydeen.dev',
+  'https://mydeen.vercel.app',
+  'https://mydeenblog.vercel.app',
+];
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
-  const configuredOrigins = (process.env.ALLOWED_ORIGIN || 'https://mydeen.vercel.app')
+  res.setHeader('Vary', 'Origin');
+  const configuredOrigins = (process.env.ALLOWED_ORIGIN || '')
     .split(',')
     .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
-  const primaryOrigin = configuredOrigins[0] || 'https://mydeen.vercel.app';
+  const allowedOrigins = Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...configuredOrigins]));
+  const primaryOrigin = allowedOrigins[0];
   const origin = (req.headers.origin || '').replace(/\/+$/, '');
 
-  if (configuredOrigins.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+  if (allowedOrigins.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
     res.setHeader('Access-Control-Allow-Origin', origin);
   } else {
     res.setHeader('Access-Control-Allow-Origin', primaryOrigin);
