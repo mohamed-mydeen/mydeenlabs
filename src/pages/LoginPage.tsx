@@ -48,7 +48,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] flex flex-col justify-center items-center px-4 py-10">
+    <div className="min-h-screen text-[#181818] dark:text-[#f2efe9] flex flex-col justify-center items-center px-4 py-10">
       <motion.div
         initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export const LoginPage: React.FC = () => {
       >
         {/* Header Branding */}
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] flex items-center justify-center font-display font-bold text-base border border-[#A5A79B]/50 shadow-md mb-3">
+          <div className="w-12 h-12 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center font-display font-bold text-base border-2 border-[#181818] shadow-[3px_3px_0_#181818] mb-3">
             /m
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-tight">
@@ -68,9 +68,9 @@ export const LoginPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Hybrid iOS Glass + Ubuntu Window Card */}
-        <div className="hybrid-panel rounded-2xl shadow-2xl overflow-hidden">
-          <div className="h-10 bg-[#dbc3a4]/70 dark:bg-[#222222]/85 border-b border-[#A5A79B]/35 dark:border-white/10 px-4 flex items-center justify-between">
+        {/* Neo-Brutalist Window Card */}
+        <div className="hybrid-panel rounded-xl overflow-hidden">
+          <div className="h-10 bg-[#EAE6DF] dark:bg-[#222222] border-b-2 border-[#181818] dark:border-white/25 px-4 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />

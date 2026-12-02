@@ -42,6 +42,14 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: Settings, end: false },
 ];
 
+const BOTTOM_NAV_ITEMS = [
+  { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/live', label: 'Live', icon: Radio, end: false },
+  { to: '/messages', label: 'Messages', icon: Mail, end: false },
+  { to: '/pages', label: 'Pages', icon: FileText, end: false },
+  { to: '/settings', label: 'Settings', icon: Settings, end: false },
+];
+
 export const DashboardLayout: React.FC = () => {
   const { user, signOut, verifySession } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -100,10 +108,10 @@ export const DashboardLayout: React.FC = () => {
   }, [commandQuery]);
 
   return (
-    <div className="min-h-screen bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] flex flex-col lg:flex-row">
-      {/* ─── DESKTOP UBUNTU-INSPIRED COLLAPSIBLE WORKSPACE SIDEBAR ────────── */}
+    <div className="min-h-screen text-[#181818] dark:text-[#f2efe9] flex flex-col lg:flex-row">
+      {/* ─── DESKTOP NEO-BRUTALIST SIDEBAR ─────────────────────────────────── */}
       <aside
-        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 bg-[#E8D2B5]/90 dark:bg-[#161616]/95 backdrop-blur-xl border-r border-[#A5A79B]/40 dark:border-white/10 p-3.5 justify-between z-30 transition-[width] duration-200 ${
+        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 bg-[#F2EFE9] dark:bg-[#181818] border-r-2 border-[#181818] dark:border-white/25 p-3.5 justify-between z-30 transition-[width] duration-200 ${
           sidebarCollapsed ? 'lg:w-[76px]' : 'lg:w-64'
         }`}
       >
@@ -111,7 +119,7 @@ export const DashboardLayout: React.FC = () => {
           {/* Brand Header & Collapse Toggle */}
           <div className="flex items-center justify-between gap-2 px-1 pt-1">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] flex items-center justify-center font-display font-bold text-sm border border-[#A5A79B]/40 shadow-sm shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center font-display font-bold text-sm border-2 border-[#181818] shrink-0">
                 /m
               </div>
               {!sidebarCollapsed && (
@@ -183,7 +191,7 @@ export const DashboardLayout: React.FC = () => {
                         <motion.span
                           layoutId="desktopSidebarActivePill"
                           transition={{ duration: 0.22, ease: HYBRID_EASE }}
-                          className="absolute inset-0 rounded-xl bg-[#A5A79B] shadow-sm -z-0"
+                          className="absolute inset-0 rounded-lg bg-[#E06300] border-2 border-[#181818] shadow-[2px_2px_0_#181818] -z-0"
                         />
                       )}
                       <Icon size={17} className="relative z-10 shrink-0" />
@@ -246,7 +254,7 @@ export const DashboardLayout: React.FC = () => {
             whileTap={reduced ? undefined : { scale: 0.98 }}
             onClick={handleLogout}
             title={sidebarCollapsed ? 'Sign Out' : undefined}
-            className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm"
+            className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] text-xs font-semibold neo-btn cursor-pointer"
           >
             <LogOut size={14} />
             {!sidebarCollapsed && <span>Sign Out</span>}
@@ -254,10 +262,10 @@ export const DashboardLayout: React.FC = () => {
         </div>
       </aside>
 
-      {/* ─── MOBILE iOS-INSPIRED TOP GLASS HEADER ─────────────────────────── */}
-      <header className="lg:hidden sticky top-0 z-40 bg-[#E8D2B5]/85 dark:bg-[#141414]/85 backdrop-blur-xl border-b border-[#A5A79B]/40 dark:border-white/10 px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 flex items-center justify-between">
+      {/* ─── MOBILE NEO-BRUTALIST TOP HEADER ──────────────────────────────── */}
+      <header className="lg:hidden sticky top-0 z-40 bg-[#EAE6DF] dark:bg-[#121212] border-b-2 border-[#181818] dark:border-white/25 px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] flex items-center justify-center font-display font-bold text-xs shadow-sm">
+          <div className="w-8 h-8 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center font-display font-bold text-xs border-2 border-[#181818]">
             /m
           </div>
           <div>
@@ -308,7 +316,7 @@ export const DashboardLayout: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: HYBRID_EASE }}
-              className="lg:hidden fixed inset-x-0 top-[57px] z-40 bg-[#E8D2B5]/95 dark:bg-[#181818]/95 backdrop-blur-xl border-b border-[#A5A79B]/45 dark:border-white/10 p-4 shadow-2xl space-y-1.5"
+              className="lg:hidden fixed inset-x-0 top-[57px] z-40 bg-[#F2EFE9] dark:bg-[#181818] border-b-2 border-[#181818] dark:border-white/25 p-4 shadow-[0_6px_0_#181818] space-y-1.5"
             >
               <div className="pb-2 mb-1 border-b border-[#A5A79B]/30 dark:border-white/10">
                 <span className="block text-[10px] font-mono uppercase tracking-widest opacity-55 mb-1.5 px-1">
@@ -333,10 +341,10 @@ export const DashboardLayout: React.FC = () => {
                     end={item.end}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium min-h-[44px] transition-colors ${
+                      `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium min-h-[44px] transition-colors ${
                         isActive
-                          ? 'bg-[#A5A79B] text-[#181818] font-semibold'
-                          : 'text-[#181818]/80 dark:text-[#f2efe9]/80 hover:bg-[#A5A79B]/20 dark:hover:bg-white/5'
+                          ? 'bg-[#E06300] text-[#181818] font-semibold neo-btn'
+                          : 'text-[#181818]/85 dark:text-[#f2efe9]/85 hover:bg-[#EAE6DF] dark:hover:bg-white/5'
                       }`
                     }
                   >
@@ -376,7 +384,7 @@ export const DashboardLayout: React.FC = () => {
         }`}
       >
         {/* Desktop Top Workspace Bar (Breadcrumbs, Realtime Status, Quick Jump) */}
-        <div className="hidden lg:flex sticky top-0 z-20 h-14 px-8 items-center justify-between bg-[#E8D2B5]/80 dark:bg-[#141414]/80 backdrop-blur-xl border-b border-[#A5A79B]/35 dark:border-white/10">
+        <div className="hidden lg:flex sticky top-0 z-20 h-14 px-8 items-center justify-between bg-[#EAE6DF]/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b-2 border-[#181818] dark:border-white/25">
           <div className="flex items-center gap-2 text-xs font-mono">
             <span className="opacity-60">{activeWorkspace.name}</span>
             <ChevronRight size={13} className="opacity-40" />
@@ -455,7 +463,7 @@ export const DashboardLayout: React.FC = () => {
               exit={{ opacity: 0, y: -6, scale: 0.98 }}
               transition={{ duration: 0.16, ease: HYBRID_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl bg-[#E8D2B5] dark:bg-[#1a1a1a] border border-[#A5A79B]/50 dark:border-white/15 shadow-2xl overflow-hidden"
+              className="w-full max-w-md rounded-xl bg-[#F2EFE9] dark:bg-[#1C1C1C] border-2 border-[#181818] dark:border-white/75 shadow-[6px_6px_0_#181818] dark:shadow-[6px_6px_0_rgba(255,255,255,0.22)] overflow-hidden"
             >
               <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#A5A79B]/35 dark:border-white/10">
                 <Search size={15} className="opacity-60" />
@@ -494,6 +502,36 @@ export const DashboardLayout: React.FC = () => {
       </AnimatePresence>
 
       {/* ─── SECURITY & OFFLINE GUARDS ────────────────────────────────────── */}
+      {/* ─── MOBILE FLOATING NEO-BRUTALIST BOTTOM NAV BAR ─────────────────── */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="lg:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#F2EFE9] dark:bg-[#1C1C1C] border-2 border-[#181818] dark:border-white/75 shadow-[4px_4px_0_#181818] dark:shadow-[4px_4px_0_rgba(255,255,255,0.2)] px-2 py-2 flex items-center justify-around"
+      >
+        {BOTTOM_NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            aria-label={label}
+            title={label}
+            className={({ isActive }) =>
+              `relative w-11 h-10 rounded-xl flex items-center justify-center transition-all duration-150 ${
+                isActive
+                  ? 'bg-[#E06300] text-[#181818] border-2 border-[#181818] shadow-[2px_2px_0_#181818]'
+                  : 'text-[#181818]/65 dark:text-[#f2efe9]/65 hover:text-[#181818] dark:hover:text-white'
+              }`
+            }
+          >
+            <Icon size={18} />
+            {to === '/messages' && messageStats.unread > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#F2EFE9] dark:text-[#181818] text-[9px] font-mono font-bold flex items-center justify-center border border-[#181818]">
+                {messageStats.unread}
+              </span>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+
       <InactivityModal
         open={inactivity.showWarning}
         secondsRemaining={inactivity.secondsRemaining}

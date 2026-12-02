@@ -3,14 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --color-cream: #E8D2B5;
-  --color-sage: #A5A79B;
+  --color-cream: #EAE6DF;
+  --color-surface: #F2EFE9;
+  --color-accent: #E06300;
   --color-charcoal: #181818;
-  --color-parchment: #fdfcf9;
-  --surface-glass-light: rgba(253, 252, 249, 0.58);
-  --surface-glass-dark: rgba(26, 26, 26, 0.72);
-  --border-light: rgba(165, 167, 155, 0.42);
-  --border-dark: rgba(255, 255, 255, 0.1);
 }
 
 @layer base {
@@ -26,7 +22,18 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    @apply bg-[#E8D2B5] dark:bg-[#141414] text-[#181818] dark:text-[#f2efe9] transition-colors duration-200;
+    @apply bg-[#EAE6DF] dark:bg-[#121212] text-[#181818] dark:text-[#f2efe9] transition-colors duration-200;
+    background-image:
+      linear-gradient(to right, rgba(24, 24, 24, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 24, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .dark body {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 
   h1,
@@ -39,33 +46,58 @@
 }
 
 @layer components {
-  /* Hybrid iOS Glass + Ubuntu Workspace Panel */
+  /* Neo-Brutalist Card & Panel */
   .hybrid-panel {
-    background: var(--surface-glass-light);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border-light);
-    box-shadow: 0 2px 16px rgba(24, 24, 24, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    background: #F2EFE9;
+    border: 2px solid #181818;
+    box-shadow: 4px 4px 0 #181818;
   }
 
   .dark .hybrid-panel {
-    background: var(--surface-glass-dark);
-    border: 1px solid var(--border-dark);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    background: #1C1C1C;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.2);
   }
 
   .hybrid-inset {
-    background: rgba(253, 252, 249, 0.75);
-    border: 1px solid rgba(165, 167, 155, 0.35);
+    background: #EAE6DF;
+    border: 2px solid #181818;
+    box-shadow: 2px 2px 0 #181818;
   }
 
   .dark .hybrid-inset {
-    background: rgba(20, 20, 20, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #141414;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .neo-btn {
+    border: 2px solid #181818;
+    box-shadow: 3px 3px 0 #181818;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .neo-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #181818;
+  }
+
+  .neo-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #181818;
+  }
+
+  .dark .neo-btn {
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .dark .neo-btn:hover {
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.34);
   }
 
   .hybrid-input {
-    @apply w-full rounded-xl bg-[#fdfcf9]/90 dark:bg-[#141414]/90 border border-[#A5A79B]/50 dark:border-white/15 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/45 dark:placeholder:text-[#f2efe9]/40 focus:outline-none focus:border-[#181818] dark:focus:border-[#E8D2B5] focus:ring-2 focus:ring-[#A5A79B]/25 transition-all duration-150;
+    @apply w-full rounded-lg bg-[#EAE6DF] dark:bg-[#141414] border-2 border-[#181818] dark:border-white/50 text-sm text-[#181818] dark:text-[#f2efe9] placeholder:text-[#181818]/45 dark:placeholder:text-[#f2efe9]/40 focus:outline-none focus:ring-2 focus:ring-[#E06300] transition-all duration-150;
   }
 
   /* Shimmer Skeleton */
