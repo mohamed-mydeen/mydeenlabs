@@ -64,7 +64,7 @@ export const LoginPage: React.FC = () => {
             Mydeen Analytics
           </h1>
           <p className="text-xs font-mono opacity-70 mt-1">
-            Private Owner Workspace &bull; mydeen.vercel.app
+            Private Owner Workspace &bull; mohamedmydeen.dev
           </p>
         </div>
 

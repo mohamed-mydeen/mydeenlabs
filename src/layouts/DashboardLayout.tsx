@@ -216,7 +216,7 @@ export const DashboardLayout: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center justify-between px-3.5 py-2.5 rounded-xl hybrid-inset text-xs font-mono hover:border-[#181818]/30 dark:hover:border-[#E8D2B5]/30 transition-colors"
             >
-              <span>Open {site === 'mydeenblog.vercel.app' ? 'Blog' : 'Portfolio'}</span>
+              <span>Open {site === 'blog.mohamedmydeen.dev' ? 'Blog' : 'Portfolio'}</span>
               <ExternalLink size={13} className="opacity-70" />
             </a>
           )}

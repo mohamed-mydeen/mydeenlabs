@@ -113,7 +113,7 @@ export const OverviewPage: React.FC = () => {
                     Visitor Traffic
                   </h3>
                   <p className="text-xs opacity-65">
-                    Real daily visitors and page views recorded on mydeen.vercel.app
+                    Real daily visitors and page views recorded on mohamedmydeen.dev
                   </p>
                 </div>
                 <TrafficChart series={data.trafficSeries} />

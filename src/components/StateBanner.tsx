@@ -54,7 +54,7 @@ export const EmptyStatePanel: React.FC<{ message?: string }> = ({
         {message}
       </p>
       <p className="text-xs text-[#181818]/65 dark:text-[#f2efe9]/60 mt-1 max-w-sm">
-        Real visitor events will appear here automatically once traffic arrives on mydeen.vercel.app.
+        Real visitor events will appear here automatically once traffic arrives on mohamedmydeen.dev.
       </p>
     </motion.div>
   );

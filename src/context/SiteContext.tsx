@@ -2,11 +2,11 @@ import React, { createContext, useContext, useState } from 'react';
 import { SelectOption } from '../components/MotionPrimitives';
 import { DateRangeOption } from '../types/analytics';
 
-export type SiteId = 'mydeen.vercel.app' | 'mydeenblog.vercel.app' | 'all';
+export type SiteId = 'mohamedmydeen.dev' | 'blog.mohamedmydeen.dev' | 'all';
 
 export const SITE_OPTIONS: SelectOption<SiteId>[] = [
-  { value: 'mydeen.vercel.app', label: '1. mydeen.vercel.app' },
-  { value: 'mydeenblog.vercel.app', label: '2. mydeenblog.vercel.app' },
+  { value: 'mohamedmydeen.dev', label: '1. mohamedmydeen.dev' },
+  { value: 'blog.mohamedmydeen.dev', label: '2. blog.mohamedmydeen.dev' },
   { value: 'all', label: 'All Sites' },
 ];
 
@@ -25,15 +25,17 @@ const STORAGE_KEY = 'mydeen-analytics-site';
 
 export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [site, setSiteState] = useState<SiteId>(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as SiteId | null;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'mydeen.vercel.app') return 'mohamedmydeen.dev';
+    if (saved === 'mydeenblog.vercel.app') return 'blog.mohamedmydeen.dev';
     if (
-      saved === 'mydeen.vercel.app' ||
-      saved === 'mydeenblog.vercel.app' ||
+      saved === 'mohamedmydeen.dev' ||
+      saved === 'blog.mohamedmydeen.dev' ||
       saved === 'all'
     ) {
       return saved;
     }
-    return 'mydeen.vercel.app';
+    return 'mohamedmydeen.dev';
   });
 
   const [range, setRange] = useState<DateRangeOption>('7d');
@@ -44,16 +46,16 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const siteUrl =
-    site === 'mydeenblog.vercel.app'
-      ? 'https://mydeenblog.vercel.app/'
-      : 'https://mydeen.vercel.app/';
+    site === 'blog.mohamedmydeen.dev'
+      ? 'https://blog.mohamedmydeen.dev/'
+      : 'https://mohamedmydeen.dev/';
 
   const siteLabel =
     site === 'all'
       ? 'All Sites'
-      : site === 'mydeenblog.vercel.app'
-      ? 'mydeenblog.vercel.app'
-      : 'mydeen.vercel.app';
+      : site === 'blog.mohamedmydeen.dev'
+      ? 'blog.mohamedmydeen.dev'
+      : 'mohamedmydeen.dev';
 
   return (
     <SiteContext.Provider value={{ site, setSite, range, setRange, siteUrl, siteLabel }}>

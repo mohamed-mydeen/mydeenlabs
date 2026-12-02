@@ -4,7 +4,7 @@ import { supabase } from './supabaseClient';
 
 export async function fetchAnalyticsData(
   range: DateRangeOption,
-  site: SiteId = 'mydeen.vercel.app'
+  site: SiteId = 'mohamedmydeen.dev'
 ): Promise<AnalyticsDashboardResponse> {
   if (!supabase) {
     throw new Error('Unable to load analytics data. Please try again.');
