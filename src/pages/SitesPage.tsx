@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Globe, Key, Plus, Copy, Check, Trash2, Code2, Mail, AlertCircle } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { HybridCard } from '../components/MotionPrimitives';
@@ -158,7 +159,13 @@ fetch('https://metricsbox.vercel.app/api/collect', {
 </script>`;
 
             return (
-              <HybridCard key={s.id} className="p-5 sm:p-6 space-y-4">
+              <motion.div
+                key={s.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+              >
+              <HybridCard className="p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-lg bg-[#E06300] text-[#181818] border-2 border-[#181818] flex items-center justify-center">
@@ -230,6 +237,7 @@ fetch('https://metricsbox.vercel.app/api/collect', {
                   </div>
                 </div>
               </HybridCard>
+              </motion.div>
             );
           })}
         </div>
