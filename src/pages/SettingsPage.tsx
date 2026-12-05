@@ -18,6 +18,7 @@ import { useAnalytics } from '../hooks/useAnalytics';
 import { useWorkspace, WorkspaceMode, WorkspaceRole } from '../context/WorkspaceContext';
 import { useToast } from '../context/ToastContext';
 import { HybridCard, HybridSelect, HYBRID_EASE, SelectOption } from '../components/MotionPrimitives';
+import { ConfirmModal } from '../components/ConfirmModal';
 
 const MODE_OPTIONS: SelectOption<WorkspaceMode>[] = [
   { value: 'private', label: 'Private Mode (Owner Only)' },
@@ -56,6 +57,7 @@ export const SettingsPage: React.FC = () => {
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState<Exclude<WorkspaceRole, 'owner'>>('analyst');
   const [inviting, setInviting] = useState(false);
+  const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false);
 
   const timeoutMinutes = Number(import.meta.env.VITE_INACTIVITY_TIMEOUT_MINUTES) || 10;
 
@@ -440,13 +442,26 @@ export const SettingsPage: React.FC = () => {
       <div className="pt-2">
         <motion.button
           whileTap={reduced ? undefined : { scale: 0.98 }}
-          onClick={handleLogout}
+          onClick={() => setConfirmLogoutOpen(true)}
           className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm"
         >
           <LogOut size={14} />
           <span>Logout of MetricBox</span>
         </motion.button>
       </div>
+
+      <ConfirmModal
+        open={confirmLogoutOpen}
+        title="Log out of MetricBox?"
+        description="You will need to sign in again to access your analytics and contact messages."
+        confirmLabel="Yes, Log Out"
+        danger
+        onCancel={() => setConfirmLogoutOpen(false)}
+        onConfirm={() => {
+          setConfirmLogoutOpen(false);
+          void handleLogout();
+        }}
+      />
     </div>
   );
 };

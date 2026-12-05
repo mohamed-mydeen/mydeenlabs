@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { Globe, Key, Plus, Copy, Check, Trash2, Code2, Mail, AlertCircle } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { HybridCard } from '../components/MotionPrimitives';
+import { ConfirmModal } from '../components/ConfirmModal';
 
 export const SitesPage: React.FC = () => {
   const { userSites, sitesLoading, addSite, deleteSite } = useSite();
   const [name, setName] = useState('');
   const [domain, setDomain] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [siteToDelete, setSiteToDelete] = useState<{ id: string; domain: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -178,7 +180,7 @@ fetch('https://metricsbox.vercel.app/api/collect', {
                   </div>
                   <button
                     type="button"
-                    onClick={() => void deleteSite(s.id)}
+                    onClick={() => setSiteToDelete({ id: s.id, domain: s.domain })}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EAE6DF] dark:bg-[#141414] text-red-600 dark:text-red-400 text-xs font-semibold neo-btn cursor-pointer"
                   >
                     <Trash2 size={13} />
@@ -242,6 +244,21 @@ fetch('https://metricsbox.vercel.app/api/collect', {
           })}
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(siteToDelete)}
+        title="Delete this site?"
+        description={`Removing ${siteToDelete?.domain || 'this site'} will immediately stop its API key from accepting analytics and contact messages.`}
+        confirmLabel="Yes, Delete Site"
+        danger
+        onCancel={() => setSiteToDelete(null)}
+        onConfirm={() => {
+          if (siteToDelete) {
+            void deleteSite(siteToDelete.id);
+          }
+          setSiteToDelete(null);
+        }}
+      />
     </div>
   );
 };
