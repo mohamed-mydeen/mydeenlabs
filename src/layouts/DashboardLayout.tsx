@@ -118,7 +118,13 @@ export const DashboardLayout: React.FC = () => {
       >
         <div className="space-y-5">
           {/* Brand Header & Collapse Toggle */}
-          <div className="flex items-center justify-between gap-2 px-1 pt-1">
+          <div
+            className={`flex ${
+              sidebarCollapsed
+                ? 'flex-col items-center gap-2 pt-1'
+                : 'items-center justify-between gap-2 px-1 pt-1'
+            }`}
+          >
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-full bg-[#181818] text-[#F2EFE9] dark:bg-[#E06300] dark:text-[#181818] flex items-center justify-center font-display font-bold text-sm border-2 border-[#181818] shrink-0">
                 /m
