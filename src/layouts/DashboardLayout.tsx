@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { SITE_OPTIONS, useSite } from '../context/SiteContext';
+import { useSite } from '../context/SiteContext';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { useContactMessages } from '../hooks/useContactMessages';
 import { useInactivityTimeout } from '../hooks/useInactivityTimeout';
