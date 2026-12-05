@@ -174,6 +174,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .slice(0, limit)
         .map(([name, count]) => ({ name, count }));
 
+    const topPagesList = toSortedList(pageMap, 15).map((item) => ({
+      path: item.name,
+      views: item.count,
+    }));
     const topSourcesList = toSortedList(sourceMap, 15).map((item) => ({
       source: item.name,
       views: item.count,
@@ -193,7 +197,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         views: entry.views,
         visitors: entry.visitors.size,
       })),
-      topPages: toSortedList(pageMap, 15).map((item) => ({ path: item.name, views: item.count })),
+      pages: topPagesList,
+      topPages: topPagesList,
+      sources: topSourcesList,
       topSources: topSourcesList,
       devices: toSortedList(deviceMap, 10),
       browsers: toSortedList(browserMap, 10),
