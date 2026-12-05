@@ -9,8 +9,6 @@ import {
   Smartphone,
   Settings,
   LogOut,
-  Menu,
-  X,
   Sun,
   Moon,
   ExternalLink,
