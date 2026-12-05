@@ -186,6 +186,9 @@ fetch('https://metricsbox.vercel.app/api/collect', {
                       </button>
                     </div>
                     <pre className="text-[10px] overflow-x-auto leading-relaxed">{contactSnippet}</pre>
+                    <p className="text-[10px] text-slate-400 font-mono leading-relaxed pt-1 border-t border-slate-800">
+                      Paste in your form submit handler. Keep the keys (<code>full_name</code>, <code>email</code>, <code>subject</code>, <code>message</code>) exact and replace only the values with your form inputs.
+                    </p>
                   </div>
 
                   <div className="p-3 rounded-lg bg-[#0d1117] text-slate-200 border-2 border-[#181818] space-y-2">
@@ -202,6 +205,9 @@ fetch('https://metricsbox.vercel.app/api/collect', {
                       </button>
                     </div>
                     <pre className="text-[10px] overflow-x-auto leading-relaxed">{analyticsSnippet}</pre>
+                    <p className="text-[10px] text-slate-400 font-mono leading-relaxed pt-1 border-t border-slate-800">
+                      Paste as-is inside your site&apos;s <code>&lt;head&gt;</code> (<code>index.html</code> or Custom Code). No changes needed.
+                    </p>
                   </div>
                 </div>
               </HybridCard>
