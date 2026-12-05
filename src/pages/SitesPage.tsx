@@ -110,7 +110,7 @@ export const SitesPage: React.FC = () => {
       ) : (
         <div className="space-y-4">
           {userSites.map((s) => {
-            const contactSnippet = `fetch('https://metricbox.vercel.app/api/contact', {
+            const contactSnippet = `fetch('https://metricsbox.vercel.app/api/contact', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -125,7 +125,7 @@ export const SitesPage: React.FC = () => {
 });`;
 
             const analyticsSnippet = `<script>
-fetch('https://metricbox.vercel.app/api/collect', {
+fetch('https://metricsbox.vercel.app/api/collect', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', 'x-api-key': '${s.api_key}' },
   body: JSON.stringify({ page_path: location.pathname, referrer: document.referrer })
