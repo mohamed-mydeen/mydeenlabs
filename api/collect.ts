@@ -62,6 +62,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     typeof body.page_path === 'string' && body.page_path.trim()
       ? body.page_path.trim().slice(0, 500)
       : '/';
+  const eventName =
+    typeof body.event_name === 'string' && body.event_name.trim()
+      ? body.event_name.trim().slice(0, 60)
+      : 'pageview';
   const referrerDomain = parseReferrerDomain(body.referrer);
   const visitorId =
     typeof body.visitor_id === 'string' && body.visitor_id.trim()
@@ -89,6 +93,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     user_id: siteRow.user_id,
     visitor_id: visitorId,
     page_path: pagePath,
+    event_name: eventName,
     referrer_domain: referrerDomain,
     device_type: deviceType,
     browser,

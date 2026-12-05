@@ -104,7 +104,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     let eventsQuery = supabaseAdmin
       .from('analytics_events')
-      .select('visitor_id, page_path, referrer_domain, device_type, browser, os, created_at')
+      .select('visitor_id, page_path, event_name, referrer_domain, device_type, browser, os, created_at')
       .eq('user_id', userData.user.id)
       .gte('created_at', sinceIso)
       .order('created_at', { ascending: true })
@@ -141,8 +141,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const deviceMap = new Map<string, number>();
     const browserMap = new Map<string, number>();
     const osMap = new Map<string, number>();
+    const actionCounts = {
+      project_click: 0,
+      resume_download: 0,
+      contact_click: 0,
+      github_click: 0,
+      linkedin_click: 0,
+    };
 
     for (const row of rows) {
+      const ev = (row as { event_name?: string }).event_name || 'pageview';
+      if (ev in actionCounts) {
+        actionCounts[ev as keyof typeof actionCounts] += 1;
+      }
       const vid = row.visitor_id || 'anon';
       uniqueVisitorSet.add(vid);
 
@@ -204,6 +215,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       devices: toSortedList(deviceMap, 10),
       browsers: toSortedList(browserMap, 10),
       os: toSortedList(osMap, 10),
+      actions: actionCounts,
     });
   }
 
