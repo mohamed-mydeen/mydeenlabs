@@ -382,7 +382,7 @@ export const SettingsPage: React.FC = () => {
           className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm"
         >
           <LogOut size={14} />
-          <span>Logout of Mydeen Analytics</span>
+          <span>Logout of MetricBox</span>
         </motion.button>
       </div>
     </div>

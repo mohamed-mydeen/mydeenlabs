@@ -77,7 +77,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@mydeen.dev"
+                  placeholder="you@example.com"
                   className="hybrid-input pl-10 pr-4 py-2.5 min-h-[42px]"
                 />
               </div>

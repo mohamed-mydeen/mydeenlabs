@@ -52,7 +52,7 @@ interface WorkspaceContextValue {
 
 const DEFAULT_PRIVATE_WORKSPACE: WorkspaceSummary = {
   id: 'default-private',
-  name: 'Mydeen Private',
+  name: 'MetricBox Workspace',
   slug: 'mydeen-private',
   mode: 'private',
   role: 'owner',

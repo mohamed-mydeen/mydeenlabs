@@ -61,10 +61,10 @@ export const LoginPage: React.FC = () => {
             /m
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-tight">
-            Mydeen Analytics
+            MetricBox
           </h1>
           <p className="text-xs font-mono opacity-70 mt-1">
-            Private Owner Workspace &bull; mohamedmydeen.dev
+            Analytics &amp; Contact Inbox SaaS
           </p>
         </div>
 

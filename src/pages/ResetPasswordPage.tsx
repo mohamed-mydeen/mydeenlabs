@@ -51,7 +51,7 @@ export const ResetPasswordPage: React.FC = () => {
         <div>
           <h1 className="text-2xl font-bold font-display">Set New Password</h1>
           <p className="text-xs opacity-75 mt-1">
-            Choose a strong password for your Mydeen Analytics admin account.
+            Choose a strong password for your MetricBox account.
           </p>
         </div>
 

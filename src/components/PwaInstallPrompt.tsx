@@ -95,7 +95,7 @@ export const PwaInstallPrompt: React.FC = () => {
             /m
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-bold truncate">Install Mydeen App</p>
+            <p className="text-xs font-bold truncate">Install MetricBox App</p>
             {deferredPrompt ? (
               <p className="text-[11px] opacity-70 truncate">
                 Add to your device for standalone app access.
