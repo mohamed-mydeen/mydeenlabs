@@ -106,20 +106,20 @@ export const SitesPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div className="p-3 rounded-lg bg-[#F2EFE9] dark:bg-[#1C1C1C] border border-[#181818] dark:border-white/25 space-y-1.5">
             <p className="font-bold font-display text-[#E06300]">1. Website Analytics</p>
-            <ol className="list-decimal list-inside space-y-1 opacity-85 leading-relaxed">
-              <li>Add your site name and domain above to get your API key.</li>
-              <li>Click <strong>Copy</strong> on the <strong>Analytics Script</strong> below.</li>
-              <li>Paste it inside your site&apos;s <code className="font-mono">&lt;head&gt;</code> (in <code className="font-mono">index.html</code> or Custom Code) and push.</li>
-              <li>No code edits needed—your API key is already included.</li>
+            <ol className="space-y-1.5 opacity-85 leading-relaxed">
+              <li><strong>Step 1:</strong> Add your site name and domain above to generate your API key.</li>
+              <li><strong>Step 2:</strong> Click <strong>Copy</strong> on the <strong>Analytics Script</strong> below.</li>
+              <li><strong>Step 3:</strong> Paste it inside your site&apos;s <code className="font-mono">&lt;head&gt;</code> (in <code className="font-mono">index.html</code> or Custom Code) and push.</li>
+              <li><strong>Step 4:</strong> No code changes needed—your API key is already included.</li>
             </ol>
           </div>
           <div className="p-3 rounded-lg bg-[#F2EFE9] dark:bg-[#1C1C1C] border border-[#181818] dark:border-white/25 space-y-1.5">
             <p className="font-bold font-display text-[#E06300]">2. Contact Form Inbox</p>
-            <ol className="list-decimal list-inside space-y-1 opacity-85 leading-relaxed">
-              <li>Click <strong>Copy</strong> on the <strong>Contact Form API</strong> snippet below.</li>
-              <li>Paste it into your contact form&apos;s submit function.</li>
-              <li>Keep the keys (<code className="font-mono">full_name</code>, <code className="font-mono">email</code>, <code className="font-mono">subject</code>, <code className="font-mono">message</code>) exact.</li>
-              <li>Replace only the placeholder values with your form&apos;s input values and push.</li>
+            <ol className="space-y-1.5 opacity-85 leading-relaxed">
+              <li><strong>Step 1:</strong> Click <strong>Copy</strong> on the <strong>Contact Form API</strong> snippet below.</li>
+              <li><strong>Step 2:</strong> Paste it into your contact form&apos;s submit function.</li>
+              <li><strong>Step 3:</strong> Keep the keys (<code className="font-mono">full_name</code>, <code className="font-mono">email</code>, <code className="font-mono">subject</code>, <code className="font-mono">message</code>) exact.</li>
+              <li><strong>Step 4:</strong> Replace only the placeholder values with your form&apos;s input values and push.</li>
             </ol>
           </div>
         </div>
@@ -211,9 +211,6 @@ fetch('https://metricsbox.vercel.app/api/collect', {
                       </button>
                     </div>
                     <pre className="text-[10px] overflow-x-auto leading-relaxed">{contactSnippet}</pre>
-                    <p className="text-[10px] text-slate-400 font-mono leading-relaxed pt-1 border-t border-slate-800">
-                      Paste in your form submit handler. Keep the keys (<code>full_name</code>, <code>email</code>, <code>subject</code>, <code>message</code>) exact and replace only the values with your form inputs.
-                    </p>
                   </div>
 
                   <div className="p-3 rounded-lg bg-[#0d1117] text-slate-200 border-2 border-[#181818] space-y-2">
@@ -230,9 +227,6 @@ fetch('https://metricsbox.vercel.app/api/collect', {
                       </button>
                     </div>
                     <pre className="text-[10px] overflow-x-auto leading-relaxed">{analyticsSnippet}</pre>
-                    <p className="text-[10px] text-slate-400 font-mono leading-relaxed pt-1 border-t border-slate-800">
-                      Paste as-is inside your site&apos;s <code>&lt;head&gt;</code> (<code>index.html</code> or Custom Code). No changes needed.
-                    </p>
                   </div>
                 </div>
               </HybridCard>
