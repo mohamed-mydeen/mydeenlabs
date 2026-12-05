@@ -102,7 +102,7 @@ export const SitesPage: React.FC = () => {
       </HybridCard>
 
       {/* Quick Setup Guide */}
-      <HybridCard className="p-4 sm:p-5 space-y-3">
+      <HybridCard className="p-5 sm:p-6 space-y-3">
         <h3 className="text-sm font-bold font-display">How to Set Up (2 Minutes)</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div className="p-3 rounded-lg bg-[#F2EFE9] dark:bg-[#1C1C1C] border border-[#181818] dark:border-white/25 space-y-1.5">
