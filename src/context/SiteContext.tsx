@@ -137,6 +137,10 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [user]
   );
 
+  const isOwner =
+    user?.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com' ||
+    user?.email?.toLowerCase() === 'mmohamedukasha83@gmail.com';
+
   const siteOptions = useMemo<SelectOption<SiteId>[]>(() => {
     if (userSites.length > 0) {
       return [
@@ -144,18 +148,33 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         { value: 'all', label: 'All My Sites' },
       ];
     }
-    return DEFAULT_SITE_OPTIONS;
-  }, [userSites]);
+    if (isOwner) {
+      return DEFAULT_SITE_OPTIONS;
+    }
+    return [{ value: 'all', label: 'No Sites Added Yet' }];
+  }, [userSites, isOwner]);
 
   const activeSite = userSites.find((s) => s.domain === site);
   const siteUrl = activeSite
     ? `https://${activeSite.domain}/`
-    : site === 'blog.mohamedmydeen.dev'
-    ? 'https://blog.mohamedmydeen.dev/'
-    : 'https://mohamedmydeen.dev/';
+    : isOwner
+    ? site === 'blog.mohamedmydeen.dev'
+      ? 'https://blog.mohamedmydeen.dev/'
+      : 'https://mohamedmydeen.dev/'
+    : '';
 
   const siteLabel =
-    site === 'all' ? 'All Sites' : activeSite ? activeSite.domain : site || 'mohamedmydeen.dev';
+    site === 'all'
+      ? userSites.length > 0
+        ? 'All Sites'
+        : isOwner
+        ? 'All Sites'
+        : 'No Sites Added'
+      : activeSite
+      ? activeSite.domain
+      : isOwner
+      ? site || 'mohamedmydeen.dev'
+      : 'No Sites Added';
 
   return (
     <SiteContext.Provider
