@@ -83,6 +83,113 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(401).json({ error: 'Your session has expired. Please sign in again.' });
   }
 
+  // 2. Check if this user has multi-tenant sites in public.sites
+  const { data: userSites } = await supabaseAdmin
+    .from('sites')
+    .select('id, domain')
+    .eq('user_id', userData.user.id);
+
+  if (userSites && userSites.length > 0) {
+    const rangeParam = typeof req.query.range === 'string' ? req.query.range : '7d';
+    const siteParam = typeof req.query.site === 'string' ? req.query.site : 'all';
+
+    const rangeMsMap: Record<string, number> = {
+      '24h': 24 * 60 * 60 * 1000,
+      '7d': 7 * 24 * 60 * 60 * 1000,
+      '30d': 30 * 24 * 60 * 60 * 1000,
+      '90d': 90 * 24 * 60 * 60 * 1000,
+    };
+    const rangeMs = rangeMsMap[rangeParam] ?? rangeMsMap['7d'];
+    const sinceIso = new Date(Date.now() - rangeMs).toISOString();
+
+    let eventsQuery = supabaseAdmin
+      .from('analytics_events')
+      .select('visitor_id, page_path, referrer_domain, device_type, browser, os, created_at')
+      .eq('user_id', userData.user.id)
+      .gte('created_at', sinceIso)
+      .order('created_at', { ascending: true })
+      .limit(10000);
+
+    if (siteParam !== 'all') {
+      const matchedSite = userSites.find((s) => s.domain === siteParam);
+      if (!matchedSite) {
+        return res.status(200).json({
+          totalViews: 0,
+          uniqueVisitors: 0,
+          dailySeries: [],
+          topPages: [],
+          topSources: [],
+          devices: [],
+          browsers: [],
+          os: [],
+        });
+      }
+      eventsQuery = eventsQuery.eq('site_id', matchedSite.id);
+    }
+
+    const { data: events, error: eventsError } = await eventsQuery;
+    if (eventsError) {
+      console.error('Multi-tenant analytics query error:', eventsError);
+      return res.status(500).json({ error: 'Unable to load analytics data.' });
+    }
+
+    const rows = events ?? [];
+    const uniqueVisitorSet = new Set<string>();
+    const dailyMap = new Map<string, { views: number; visitors: Set<string> }>();
+    const pageMap = new Map<string, number>();
+    const sourceMap = new Map<string, number>();
+    const deviceMap = new Map<string, number>();
+    const browserMap = new Map<string, number>();
+    const osMap = new Map<string, number>();
+
+    for (const row of rows) {
+      const vid = row.visitor_id || 'anon';
+      uniqueVisitorSet.add(vid);
+
+      const dayKey = (row.created_at || '').slice(0, 10) || 'unknown';
+      const dayEntry = dailyMap.get(dayKey) ?? { views: 0, visitors: new Set<string>() };
+      dayEntry.views += 1;
+      dayEntry.visitors.add(vid);
+      dailyMap.set(dayKey, dayEntry);
+
+      const page = row.page_path || '/';
+      pageMap.set(page, (pageMap.get(page) ?? 0) + 1);
+
+      const source = row.referrer_domain || 'Direct';
+      sourceMap.set(source, (sourceMap.get(source) ?? 0) + 1);
+
+      const device = row.device_type || 'Desktop';
+      deviceMap.set(device, (deviceMap.get(device) ?? 0) + 1);
+
+      const browser = row.browser || 'Unknown';
+      browserMap.set(browser, (browserMap.get(browser) ?? 0) + 1);
+
+      const osName = row.os || 'Unknown';
+      osMap.set(osName, (osMap.get(osName) ?? 0) + 1);
+    }
+
+    const toSortedList = (map: Map<string, number>, limit = 10) =>
+      Array.from(map.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([name, count]) => ({ name, count }));
+
+    return res.status(200).json({
+      totalViews: rows.length,
+      uniqueVisitors: uniqueVisitorSet.size,
+      dailySeries: Array.from(dailyMap.entries()).map(([date, entry]) => ({
+        date,
+        views: entry.views,
+        visitors: entry.visitors.size,
+      })),
+      topPages: toSortedList(pageMap, 15).map((item) => ({ path: item.name, views: item.count })),
+      topSources: toSortedList(sourceMap, 15).map((item) => ({ source: item.name, views: item.count })),
+      devices: toSortedList(deviceMap, 10),
+      browsers: toSortedList(browserMap, 10),
+      os: toSortedList(osMap, 10),
+    });
+  }
+
   const allowedAdmins = (process.env.ADMIN_EMAILS || '')
     .split(',')
     .map((e) => e.trim().toLowerCase())

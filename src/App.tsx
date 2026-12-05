@@ -12,6 +12,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { OverviewPage } from './pages/OverviewPage';
@@ -20,6 +21,7 @@ import { PagesPage } from './pages/PagesPage';
 import { SourcesPage } from './pages/SourcesPage';
 import { DevicesPage } from './pages/DevicesPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { SitesPage } from './pages/SitesPage';
 import { ContactMessagesPage } from './pages/ContactMessagesPage';
 
 export const App: React.FC = () => {
@@ -36,6 +38,7 @@ export const App: React.FC = () => {
                       <Routes>
                         {/* Public Auth Routes */}
                         <Route path="/login" element={<LoginPage />} />
+                        <Route path="/register" element={<RegisterPage />} />
                         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
@@ -53,6 +56,7 @@ export const App: React.FC = () => {
                           <Route path="/pages" element={<PagesPage />} />
                           <Route path="/sources" element={<SourcesPage />} />
                           <Route path="/devices" element={<DevicesPage />} />
+                          <Route path="/sites" element={<SitesPage />} />
                           <Route path="/settings" element={<SettingsPage />} />
                         </Route>
 

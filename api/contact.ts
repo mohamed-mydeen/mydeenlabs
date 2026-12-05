@@ -50,7 +50,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const primaryOrigin = allowedOrigins[0];
   const origin = (req.headers.origin || '').replace(/\/+$/, '');
 
-  if (allowedOrigins.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+  const apiKey =
+    (typeof req.headers['x-api-key'] === 'string' ? req.headers['x-api-key'].trim() : '') ||
+    (typeof req.query.key === 'string' ? req.query.key.trim() : '');
+
+  if (apiKey) {
+    // Allow cross-origin requests from any site when using an API key
+    res.setHeader('Access-Control-Allow-Origin', origin || '*');
+  } else if (
+    allowedOrigins.includes(origin) ||
+    origin.startsWith('http://localhost:') ||
+    origin.startsWith('http://127.0.0.1:')
+  ) {
     res.setHeader('Access-Control-Allow-Origin', origin);
   } else {
     res.setHeader('Access-Control-Allow-Origin', primaryOrigin);
@@ -124,6 +135,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     auth: { persistSession: false },
   });
 
+  let siteId: string | null = null;
+  let userId: string | null = null;
+
+  if (apiKey) {
+    const { data: siteRow, error: siteError } = await supabaseAdmin
+      .from('sites')
+      .select('id, user_id, domain')
+      .eq('api_key', apiKey)
+      .maybeSingle();
+
+    if (siteError || !siteRow) {
+      return res.status(401).json({ error: 'Invalid API key.' });
+    }
+
+    siteId = siteRow.id;
+    userId = siteRow.user_id;
+  }
+
   const { data, error } = await supabaseAdmin
     .from('contact_messages')
     .insert({
@@ -137,6 +166,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       is_read: false,
       is_replied: false,
       is_archived: false,
+      ...(siteId ? { site_id: siteId, user_id: userId } : {}),
     })
     .select('id, created_at')
     .single();

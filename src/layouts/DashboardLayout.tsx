@@ -39,6 +39,7 @@ const NAV_ITEMS = [
   { to: '/pages', label: 'Pages', icon: FileText, end: false },
   { to: '/sources', label: 'Sources', icon: Share2, end: false },
   { to: '/devices', label: 'Devices', icon: Smartphone, end: false },
+  { to: '/sites', label: 'My Sites & API', icon: ExternalLink, end: false },
   { to: '/settings', label: 'Settings', icon: Settings, end: false },
 ];
 
@@ -53,7 +54,7 @@ const BOTTOM_NAV_ITEMS = [
 export const DashboardLayout: React.FC = () => {
   const { user, signOut, verifySession } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { site, setSite, siteUrl, siteLabel } = useSite();
+  const { site, setSite, siteUrl, siteLabel, siteOptions } = useSite();
   const { activeWorkspace } = useWorkspace();
   const { stats: messageStats, realtimeStatus } = useContactMessages();
   const navigate = useNavigate();
@@ -125,7 +126,7 @@ export const DashboardLayout: React.FC = () => {
               {!sidebarCollapsed && (
                 <div className="min-w-0">
                   <h1 className="text-sm font-bold font-display leading-none tracking-tight truncate">
-                    Mydeen Analytics
+                    MetricBox
                   </h1>
                   <p className="text-[10px] font-mono opacity-65 mt-1 truncate">
                     {siteLabel}
@@ -153,7 +154,7 @@ export const DashboardLayout: React.FC = () => {
               </div>
               <HybridSelect
                 value={site}
-                options={SITE_OPTIONS}
+                options={siteOptions}
                 onChange={setSite}
                 ariaLabel="Select site property"
               />
@@ -270,7 +271,7 @@ export const DashboardLayout: React.FC = () => {
           </div>
           <div>
             <span className="text-sm font-bold font-display block leading-none">
-              Mydeen Analytics
+              MetricBox
             </span>
             <span className="text-[10px] font-mono opacity-65">
               {siteLabel}
@@ -324,7 +325,7 @@ export const DashboardLayout: React.FC = () => {
                 </span>
                 <HybridSelect
                   value={site}
-                  options={SITE_OPTIONS}
+                  options={siteOptions}
                   onChange={(next) => {
                     setSite(next);
                     setMobileMenuOpen(false);

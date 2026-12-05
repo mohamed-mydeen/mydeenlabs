@@ -13,6 +13,7 @@ interface AuthContextValue {
   loading: boolean;
   isConfigured: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signUp: (email: string, password: string, fullName?: string) => Promise<{ error: string | null; needsEmailConfirm?: boolean }>;
   signOut: (reason?: 'manual' | 'timeout' | 'expired') => Promise<void>;
   verifySession: () => Promise<boolean>;
   sendPasswordReset: (email: string) => Promise<{ error: string | null }>;
@@ -148,6 +149,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { error: null };
   }, []);
 
+  const signUp = useCallback(async (email: string, password: string, fullName?: string) => {
+    if (!supabase) {
+      return {
+        error: 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your environment.',
+      };
+    }
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        data: fullName ? { full_name: fullName.trim() } : undefined,
+        emailRedirectTo: `${window.location.origin}/login`,
+      },
+    });
+    if (error) return { error: mapAuthError(error.message) };
+    if (data.session && data.user) {
+      setSession(data.session);
+      setUser(data.user);
+      return { error: null, needsEmailConfirm: false };
+    }
+    return { error: null, needsEmailConfirm: true };
+  }, []);
+
   const signOut = useCallback(async () => {
     await performCleanSignOut();
   }, [performCleanSignOut]);
@@ -179,6 +203,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loading,
         isConfigured: isSupabaseConfigured,
         signIn,
+        signUp,
         signOut,
         verifySession,
         sendPasswordReset,

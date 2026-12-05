@@ -192,8 +192,11 @@ export const LoginPage: React.FC = () => {
               {!submitting && <ArrowRight size={15} />}
             </motion.button>
 
-            <p className="text-[11px] font-mono text-center opacity-60 pt-1">
-              Private access only. Public registration is disabled.
+            <p className="text-[11px] font-mono text-center opacity-75 pt-1">
+              New to MetricBox?{' '}
+              <Link to="/register" className="font-bold text-[#E06300] hover:underline">
+                Create an account
+              </Link>
             </p>
           </form>
         </div>
