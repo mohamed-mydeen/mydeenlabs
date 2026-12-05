@@ -100,6 +100,31 @@ export const SitesPage: React.FC = () => {
         )}
       </HybridCard>
 
+      {/* Quick Setup Guide */}
+      <HybridCard className="p-4 sm:p-5 space-y-3">
+        <h3 className="text-sm font-bold font-display">How to Set Up (2 Minutes)</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div className="p-3 rounded-lg bg-[#F2EFE9] dark:bg-[#1C1C1C] border border-[#181818] dark:border-white/25 space-y-1.5">
+            <p className="font-bold font-display text-[#E06300]">1. Website Analytics</p>
+            <ol className="list-decimal list-inside space-y-1 opacity-85 leading-relaxed">
+              <li>Add your site name and domain above to get your API key.</li>
+              <li>Click <strong>Copy</strong> on the <strong>Analytics Script</strong> below.</li>
+              <li>Paste it inside your site&apos;s <code className="font-mono">&lt;head&gt;</code> (in <code className="font-mono">index.html</code> or Custom Code) and push.</li>
+              <li>No code edits needed—your API key is already included.</li>
+            </ol>
+          </div>
+          <div className="p-3 rounded-lg bg-[#F2EFE9] dark:bg-[#1C1C1C] border border-[#181818] dark:border-white/25 space-y-1.5">
+            <p className="font-bold font-display text-[#E06300]">2. Contact Form Inbox</p>
+            <ol className="list-decimal list-inside space-y-1 opacity-85 leading-relaxed">
+              <li>Click <strong>Copy</strong> on the <strong>Contact Form API</strong> snippet below.</li>
+              <li>Paste it into your contact form&apos;s submit function.</li>
+              <li>Keep the keys (<code className="font-mono">full_name</code>, <code className="font-mono">email</code>, <code className="font-mono">subject</code>, <code className="font-mono">message</code>) exact.</li>
+              <li>Replace only the placeholder values with your form&apos;s input values and push.</li>
+            </ol>
+          </div>
+        </div>
+      </HybridCard>
+
       {/* Registered Sites List */}
       {sitesLoading ? (
         <div className="hybrid-panel rounded-xl p-6 text-xs font-mono opacity-70">Loading your sites...</div>
