@@ -294,15 +294,6 @@ export const DashboardLayout: React.FC = () => {
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </motion.button>
-          <motion.button
-            whileTap={reduced ? undefined : { scale: 0.92 }}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl hybrid-inset"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </motion.button>
         </div>
       </header>
 
