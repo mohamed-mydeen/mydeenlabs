@@ -31,23 +31,28 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-[320px] flex items-center justify-center p-6">
           <div className="w-full max-w-md hybrid-panel rounded-2xl p-6 text-center space-y-4">
-            <div className="w-11 h-11 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center mx-auto">
-              <AlertTriangle size={20} className="text-red-600 dark:text-red-400" />
-            </div>
             <div>
-              <h2 className="text-lg font-bold font-display">Something went wrong</h2>
-              <p className="text-xs opacity-70 mt-1">
-                {this.state.message}
+              <h2 className="text-lg font-bold font-display">Set Up Your Site to Get Started</h2>
+              <p className="text-xs opacity-75 mt-1.5 leading-relaxed">
+                Add your website in <strong>My Sites &amp; API</strong> and paste the tracking script into your site to start viewing live analytics.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={this.handleReset}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold cursor-pointer"
-            >
-              <RefreshCw size={13} />
-              <span>Reload View</span>
-            </button>
+            <div className="flex items-center justify-center gap-2.5 flex-wrap">
+              <a
+                href="/sites"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E06300] text-[#181818] border-2 border-[#181818] text-xs font-bold cursor-pointer"
+              >
+                <span>Go to My Sites &amp; API</span>
+              </a>
+              <button
+                type="button"
+                onClick={this.handleReset}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181818] text-[#E8D2B5] dark:bg-[#E8D2B5] dark:text-[#181818] text-xs font-semibold cursor-pointer"
+              >
+                <RefreshCw size={13} />
+                <span>Reload View</span>
+              </button>
+            </div>
           </div>
         </div>
       );

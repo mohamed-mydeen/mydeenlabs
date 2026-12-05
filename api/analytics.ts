@@ -174,7 +174,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .slice(0, limit)
         .map(([name, count]) => ({ name, count }));
 
+    const topSourcesList = toSortedList(sourceMap, 15).map((item) => ({
+      source: item.name,
+      views: item.count,
+    }));
+
     return res.status(200).json({
+      summary: {
+        totalVisitors: uniqueVisitorSet.size,
+        totalPageviews: rows.length,
+        activeNow: 0,
+        topSource: topSourcesList[0]?.source || 'Direct',
+      },
       totalViews: rows.length,
       uniqueVisitors: uniqueVisitorSet.size,
       dailySeries: Array.from(dailyMap.entries()).map(([date, entry]) => ({
@@ -183,7 +194,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         visitors: entry.visitors.size,
       })),
       topPages: toSortedList(pageMap, 15).map((item) => ({ path: item.name, views: item.count })),
-      topSources: toSortedList(sourceMap, 15).map((item) => ({ source: item.name, views: item.count })),
+      topSources: topSourcesList,
       devices: toSortedList(deviceMap, 10),
       browsers: toSortedList(browserMap, 10),
       os: toSortedList(osMap, 10),
