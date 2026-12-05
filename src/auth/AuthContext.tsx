@@ -36,7 +36,7 @@ function mapAuthError(message: string): string {
   if (lower.includes('jwt expired') || lower.includes('session')) {
     return 'Your session has expired. Please sign in again.';
   }
-  return 'Authentication failed. Please check your credentials and try again.';
+  return message || 'Authentication failed. Please check your credentials and try again.';
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
