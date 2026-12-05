@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
@@ -58,6 +58,39 @@ export const SettingsPage: React.FC = () => {
   const [inviting, setInviting] = useState(false);
 
   const timeoutMinutes = Number(import.meta.env.VITE_INACTIVITY_TIMEOUT_MINUTES) || 10;
+
+  const isOwner =
+    user?.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com' ||
+    user?.email?.toLowerCase() === 'mmohamedukasha83@gmail.com';
+  const [adminUsers, setAdminUsers] = useState<{ name: string; created_at: string }[]>([]);
+  const [loadingUsers, setLoadingUsers] = useState(false);
+
+  useEffect(() => {
+    if (!isOwner) return;
+    let active = true;
+    setLoadingUsers(true);
+    import('../services/supabaseClient')
+      .then(({ supabase }) => supabase?.auth.getSession())
+      .then((res) => {
+        const token = res?.data?.session?.access_token;
+        if (!token) return null;
+        return fetch('/api/admin-users', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      })
+      .then((r) => (r && r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.users) {
+          setAdminUsers(data.users);
+        }
+      })
+      .finally(() => {
+        if (active) setLoadingUsers(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOwner]);
 
   const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -373,6 +406,35 @@ export const SettingsPage: React.FC = () => {
           </motion.button>
         </form>
       </HybridCard>
+
+      {/* Admin-Only: Registered Users (Name & Time) */}
+      {isOwner && (
+        <HybridCard className="p-5 sm:p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Users size={15} className="text-[#E06300]" />
+              <h2 className="text-sm font-bold font-display">Registered Users (Admin)</h2>
+            </div>
+            <span className="text-[11px] font-mono opacity-65">{adminUsers.length} total</span>
+          </div>
+          {loadingUsers ? (
+            <p className="text-xs font-mono opacity-70">Loading users...</p>
+          ) : adminUsers.length === 0 ? (
+            <p className="text-xs font-mono opacity-70">No registered users yet.</p>
+          ) : (
+            <div className="divide-y divide-[#181818]/10 dark:divide-white/10">
+              {adminUsers.map((u, idx) => (
+                <div key={`${u.name}-${idx}`} className="py-2 flex items-center justify-between text-xs">
+                  <span className="font-semibold">{u.name}</span>
+                  <span className="font-mono text-[11px] opacity-70">
+                    {new Date(u.created_at).toLocaleString()}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </HybridCard>
+      )}
 
       {/* Logout */}
       <div className="pt-2">
