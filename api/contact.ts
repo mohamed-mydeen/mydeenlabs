@@ -151,6 +151,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     siteId = siteRow.id;
     userId = siteRow.user_id;
+  } else {
+    // Legacy owner portfolio/blog contact form without x-api-key: assign to owner account
+    const { data: ownerUsers } = await supabaseAdmin.auth.admin.listUsers({ perPage: 50 });
+    const owner = ownerUsers?.users?.find(
+      (u) =>
+        u.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com' ||
+        u.email?.toLowerCase() === 'mmohamedukasha83@gmail.com'
+    );
+    if (owner) {
+      userId = owner.id;
+    }
   }
 
   const { data, error } = await supabaseAdmin
@@ -166,7 +177,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       is_read: false,
       is_replied: false,
       is_archived: false,
-      ...(siteId ? { site_id: siteId, user_id: userId } : {}),
+      ...(siteId ? { site_id: siteId } : {}),
+      ...(userId ? { user_id: userId } : {}),
     })
     .select('id, created_at')
     .single();
