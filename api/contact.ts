@@ -52,7 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const apiKey =
     (typeof req.headers['x-api-key'] === 'string' ? req.headers['x-api-key'].trim() : '') ||
-    (typeof req.query.key === 'string' ? req.query.key.trim() : '');
+    (typeof req.query?.key === 'string' ? req.query.key.trim() : '');
 
   if (apiKey) {
     // Allow cross-origin requests from any site when using an API key
