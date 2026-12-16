@@ -96,5 +96,9 @@ export interface ContactMessage {
   is_replied: boolean;
   is_archived: boolean;
   created_at: string;
+  attachment_path?: string | null;
+  attachment_name?: string | null;
+  attachment_mime?: string | null;
+  attachment_size?: number | null;
 }
 

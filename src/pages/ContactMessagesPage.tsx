@@ -16,6 +16,8 @@ import {
   Phone,
   Bell,
   Clock,
+  Paperclip,
+  Download,
 } from 'lucide-react';
 import { useContactMessages } from '../hooks/useContactMessages';
 import { StatCard } from '../components/StatCard';
@@ -510,6 +512,45 @@ export const ContactMessagesPage: React.FC = () => {
                   {selectedMessage.message}
                 </p>
               </div>
+
+              {selectedMessage.attachment_path && (
+                <div className="p-3.5 rounded-xl hybrid-inset flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <Paperclip size={15} className="text-[#E06300] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold truncate">
+                        {selectedMessage.attachment_name || 'Attached Document'}
+                      </p>
+                      {selectedMessage.attachment_size && (
+                        <p className="text-[10px] font-mono opacity-65">
+                          {(selectedMessage.attachment_size / 1024).toFixed(1)} KB
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const { supabase } = await import('../services/supabaseClient');
+                      const res = await supabase?.auth.getSession();
+                      const token = res?.data?.session?.access_token;
+                      if (!token) return;
+                      const r = await fetch(
+                        `/api/contact-attachment?messageId=${encodeURIComponent(selectedMessage.id)}`,
+                        { headers: { Authorization: `Bearer ${token}` } }
+                      );
+                      const data = (await r.json().catch(() => ({}))) as { ok?: boolean; url?: string };
+                      if (r.ok && data.ok && data.url) {
+                        window.open(data.url, '_blank', 'noopener,noreferrer');
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E06300] text-[#181818] border-2 border-[#181818] text-xs font-bold shrink-0 cursor-pointer hover:opacity-90"
+                  >
+                    <Download size={13} />
+                    <span>View / Download</span>
+                  </button>
+                </div>
+              )}
 
               {/* Actions Bar */}
               <div className="pt-2 border-t border-[#A5A79B]/35 dark:border-white/10 flex flex-wrap items-center gap-2">

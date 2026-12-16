@@ -67,7 +67,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Access-Control-Allow-Origin', primaryOrigin);
   }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-api-key');
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
@@ -117,6 +117,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const enquiryCategory = VALID_CATEGORIES.has(rawCategory) ? rawCategory : 'General Enquiry';
   const subject = sanitizeText(String(body.subject || ''));
   const message = sanitizeText(String(body.message || ''));
+  const rawAttachmentPath =
+    typeof body.attachment_path === 'string' ? sanitizeText(body.attachment_path).slice(0, 200) : '';
+  const attachmentPath = rawAttachmentPath.startsWith('enquiries/') ? rawAttachmentPath : null;
+  const attachmentName =
+    attachmentPath && typeof body.attachment_name === 'string'
+      ? sanitizeText(body.attachment_name).slice(0, 160)
+      : null;
+  const attachmentMime =
+    attachmentPath && typeof body.attachment_mime === 'string'
+      ? sanitizeText(body.attachment_mime).slice(0, 120)
+      : null;
+  const attachmentSize =
+    attachmentPath && typeof body.attachment_size === 'number' && body.attachment_size > 0
+      ? Math.min(body.attachment_size, 5 * 1024 * 1024)
+      : null;
 
   if (fullName.length < 2 || fullName.length > 120) {
     return res.status(400).json({ error: 'Please enter your full name (at least 2 characters).' });
@@ -152,15 +167,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     siteId = siteRow.id;
     userId = siteRow.user_id;
   } else {
-    // Legacy owner portfolio/blog contact form without x-api-key: assign to owner account
-    const { data: ownerUsers } = await supabaseAdmin.auth.admin.listUsers({ perPage: 50 });
-    const owner = ownerUsers?.users?.find(
-      (u) =>
-        u.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com' ||
-        u.email?.toLowerCase() === 'mmohamedukasha83@gmail.com'
-    );
-    if (owner) {
-      userId = owner.id;
+    // Legacy owner portfolio/blog contact form without x-api-key: resolve owner via sites or auth users
+    const { data: ownerSite } = await supabaseAdmin
+      .from('sites')
+      .select('id, user_id')
+      .in('domain', ['mohamedmydeen.dev', 'blog.mohamedmydeen.dev'])
+      .limit(1)
+      .maybeSingle();
+
+    if (ownerSite) {
+      siteId = ownerSite.id;
+      userId = ownerSite.user_id;
+    } else {
+      const { data: ownerUsers } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
+      const owner = ownerUsers?.users?.find(
+        (u) =>
+          u.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com' ||
+          u.email?.toLowerCase() === 'mmohamedukasha83@gmail.com'
+      );
+      if (owner) {
+        userId = owner.id;
+      }
     }
   }
 
@@ -177,6 +204,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       is_read: false,
       is_replied: false,
       is_archived: false,
+      ...(attachmentPath
+        ? {
+            attachment_path: attachmentPath,
+            attachment_name: attachmentName,
+            attachment_mime: attachmentMime,
+            attachment_size: attachmentSize,
+          }
+        : {}),
       ...(siteId ? { site_id: siteId } : {}),
       ...(userId ? { user_id: userId } : {}),
     })
