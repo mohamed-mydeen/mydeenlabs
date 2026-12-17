@@ -34,6 +34,7 @@ function isRateLimited(ip: string): boolean {
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://mohamedmydeen.dev',
   'https://www.mohamedmydeen.dev',
+  'https://ai.mohamedmydeen.dev',
   'https://blog.mohamedmydeen.dev',
   'https://mydeen.vercel.app',
   'https://mydeenblog.vercel.app',
@@ -167,11 +168,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     siteId = siteRow.id;
     userId = siteRow.user_id;
   } else {
-    // Legacy owner portfolio/blog contact form without x-api-key: resolve owner via sites or auth users
+    // Owner portfolio/blog/AI contact form without x-api-key: resolve owner via sites or primary owner account
     const { data: ownerSite } = await supabaseAdmin
       .from('sites')
       .select('id, user_id')
-      .in('domain', ['mohamedmydeen.dev', 'blog.mohamedmydeen.dev'])
+      .in('domain', [
+        'mohamedmydeen.dev',
+        'www.mohamedmydeen.dev',
+        'ai.mohamedmydeen.dev',
+        'blog.mohamedmydeen.dev',
+        'mydeen.vercel.app',
+      ])
       .limit(1)
       .maybeSingle();
 
@@ -180,14 +187,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       userId = ownerSite.user_id;
     } else {
       const { data: ownerUsers } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
-      const owner = ownerUsers?.users?.find(
-        (u) =>
-          u.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com' ||
-          u.email?.toLowerCase() === 'mmohamedukasha83@gmail.com'
-      );
-      if (owner) {
-        userId = owner.id;
+      const users = ownerUsers?.users ?? [];
+      const primaryOwner =
+        users.find((u) => u.email?.toLowerCase() === 'mohamedmydeen.sd@gmail.com') ||
+        users.find((u) => u.email?.toLowerCase() === 'mmohamedukasha83@gmail.com');
+      if (primaryOwner) {
+        userId = primaryOwner.id;
       }
+    }
+
+    if (!userId) {
+      console.error('Contact routing error: unable to resolve recipient user_id');
+      return res.status(500).json({
+        error: 'Unable to route your message right now. Please try again later.',
+      });
     }
   }
 

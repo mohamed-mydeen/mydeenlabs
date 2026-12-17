@@ -18,6 +18,7 @@ function isRateLimited(ip: string): boolean {
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://mohamedmydeen.dev',
   'https://www.mohamedmydeen.dev',
+  'https://ai.mohamedmydeen.dev',
   'https://blog.mohamedmydeen.dev',
   'https://mydeen.vercel.app',
   'https://mydeenblog.vercel.app',

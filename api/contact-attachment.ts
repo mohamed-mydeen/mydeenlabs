@@ -37,6 +37,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (
     origin === 'https://mohamedmydeen.dev' ||
     origin === 'https://www.mohamedmydeen.dev' ||
+    origin === 'https://ai.mohamedmydeen.dev' ||
     origin === 'https://metricsbox.vercel.app' ||
     origin.startsWith('http://localhost:') ||
     origin.startsWith('http://127.0.0.1:')
